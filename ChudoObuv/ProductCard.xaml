@@ -1,0 +1,27 @@
+﻿<UserControl x:Class="ChudoObuv.ProductCard"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:ChudoObuv"
+             mc:Ignorable="d" 
+             d:DesignHeight="175" d:DesignWidth="900" BorderBrush="Black" BorderThickness="1"
+             Padding="10" Margin="2.4">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="150"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="158"/>
+        </Grid.ColumnDefinitions>
+        <Image Grid.Column="0" Source="{Binding Photo}" Height="118" Stretch="Uniform"/>
+        <StackPanel Grid.Column="1" Margin="14" VerticalAlignment="Center">
+            <TextBlock FontSize="19" FontWeight="Bold"><Run Text="{Binding Item.Manufacturer}"/><Run Text=" | "/><Run Text="{Binding Item.Name}"/></TextBlock>
+            <TextBlock Text="{Binding Item.Category, StringFormat=Категория: {0}}"></TextBlock>
+            <TextBlock Text="{Binding Item.Pairs, StringFormat=Количество пар: {0}}" TextWrapping="Wrap"></TextBlock>
+            <TextBlock Text="{Binding Item.Composition, StringFormat=Состав: {0}}" TextWrapping="Wrap"></TextBlock>
+        </StackPanel>
+        <Border Grid.Column="2" BorderBrush="Black" BorderThickness="1" Padding="6">
+            <TextBlock Text="{Binding Item.FinalPrice, StringFormat={}{0:N2} ₽}" FontSize="22" FontWeight="Bold" TextAlignment="Center" VerticalAlignment="Center"></TextBlock>
+        </Border>
+    </Grid>
+</UserControl>

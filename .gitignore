@@ -1,0 +1,11 @@
+
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.pubxml.user
+*.zip
+*.rar
+*.7z
+.env
